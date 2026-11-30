@@ -1,0 +1,20 @@
+[dumpfile] "tb_mmu.vcd"
+[timestart] 0
+[size] 1400 600
+*-24.000000 0 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1
+[sst_expanded] 0
+@28
+tb_mmu.clk
+tb_mmu.priv[1:0]
+tb_mmu.c_req
+tb_mmu.c_we
+@22
+tb_mmu.c_addr[15:0]
+@28
+tb_mmu.m_req
+@22
+tb_mmu.m_addr[15:0]
+@28
+tb_mmu.m_ready
+tb_mmu.c_ready
+tb_mmu.fault

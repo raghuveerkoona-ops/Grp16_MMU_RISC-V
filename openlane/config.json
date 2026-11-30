@@ -1,0 +1,21 @@
+{
+  "DESIGN_NAME": "mmu",
+  "VERILOG_FILES": [
+    "dir::../rtl/mmu.v"
+  ],
+  "VERILOG_INCLUDE_DIRS": [
+    "dir::../include"
+  ],
+  "CLOCK_PORT": "clk",
+  "CLOCK_PERIOD": 20.0,
+  "PNR_SDC_FILE": "dir::constraint.sdc",
+  "SIGNOFF_SDC_FILE": "dir::constraint.sdc",
+  "FP_SIZING": "relative",
+  "FP_CORE_UTIL": 40,
+  "PL_TARGET_DENSITY_PCT": 45,
+  "RUN_HEURISTIC_DIODE_INSERTION": true,
+  "GRT_ANTENNA_ITERS": 10,
+  "GRT_ANTENNA_MARGIN": 20,
+  "DESIGN_REPAIR_MAX_SLEW_PCT": 35,
+  "DESIGN_REPAIR_MAX_CAP_PCT": 35
+}

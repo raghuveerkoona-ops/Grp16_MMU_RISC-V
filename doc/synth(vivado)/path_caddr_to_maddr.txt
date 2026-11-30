@@ -1,0 +1,73 @@
+report_timing -from [get_ports {c_addr[*]}] -to [get_ports {m_addr[*]}] -max_paths 1
+INFO: [Timing 38-91] UpdateTimingParams: Speed grade: -1, Delay Type: max.
+INFO: [Timing 38-191] Multithreading enabled for timing update using a maximum of 2 CPUs
+INFO: [Timing 38-78] ReportTimingParams: -from_pins  -to_pins  -max_paths 1 -nworst 1 -delay_type max -sort_by slack.
+Copyright 1986-2022 Xilinx, Inc. All Rights Reserved. Copyright 2022-2026 Advanced Micro Devices, Inc. All Rights Reserved.
+---------------------------------------------------------------------------------------------------------------------------------------------
+| Tool Version : Vivado v.2026.1 (win64) Build 6511674 Tue Jun 16 11:02:23 MDT 2026
+| Date         : Sun Nov 29 12:01:16 2026
+| Host         : raghuveer running 64-bit major release  (build 9200)
+| Command      : report_timing -from [get_ports {c_addr[*]}] -to [get_ports {m_addr[*]}] -max_paths 1
+| Design       : mmu
+| Device       : 7a35t-cpg236
+| Speed File   : -1  PRODUCTION 1.23 2018-06-13
+| Design State : Synthesized
+---------------------------------------------------------------------------------------------------------------------------------------------
+
+Timing Report
+
+Slack (MET) :             14.396ns  (required time - arrival time)
+  Source:                 c_addr[14]
+                            (input port clocked by clk  {rise@0.000ns fall@10.000ns period=20.000ns})
+  Destination:            m_addr[12]
+                            (output port clocked by clk  {rise@0.000ns fall@10.000ns period=20.000ns})
+  Path Group:             clk
+  Path Type:              Max at Slow Process Corner
+  Requirement:            20.000ns  (clk rise@20.000ns - clk rise@0.000ns)
+  Data Path Delay:        4.569ns  (logic 1.536ns (33.618%)  route 3.033ns (66.382%))
+  Logic Levels:           6  (CARRY4=3 LUT2=1 LUT5=1 LUT6=1)
+  Input Delay:            1.000ns
+  Output Delay:           0.000ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk rise edge)        0.000     0.000 r  <hidden>
+                         input delay                  1.000     1.000    <hidden>
+                                                      0.000     1.000 r  c_addr[14]
+                         net (fo=37, unset)           0.973     1.973    c_addr[14]
+                         LUT6 (Prop_lut6_I4_O)        0.124     2.097 r  m_addr[4]_INST_0_i_8/O
+                         net (fo=1, unplaced)         0.449     2.546    d_base[2]
+                         LUT2 (Prop_lut2_I0_O)        0.124     2.670 r  m_addr[4]_INST_0_i_4/O
+                         net (fo=1, unplaced)         0.000     2.670    m_addr[4]_INST_0_i_4_n_0
+                         CARRY4 (Prop_carry4_S[1]_CO[3])
+                                                      0.533     3.203 r  m_addr[4]_INST_0_i_1/CO[3]
+                         net (fo=1, unplaced)         0.009     3.212    m_addr[4]_INST_0_i_1_n_0
+                         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.117     3.329 r  m_addr[8]_INST_0_i_1/CO[3]
+                         net (fo=1, unplaced)         0.000     3.329    m_addr[8]_INST_0_i_1_n_0
+                         CARRY4 (Prop_carry4_CI_O[3])
+                                                      0.331     3.660 r  m_addr[12]_INST_0_i_1/O[3]
+                         net (fo=2, unplaced)         0.629     4.289    m_addr0[12]
+                         LUT5 (Prop_lut5_I0_O)        0.307     4.596 r  m_addr[12]_INST_0/O
+                         net (fo=0)                   0.973     5.569    m_addr[12]
+                                                                      r  m_addr[12]
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk rise edge)       20.000    20.000 r  <hidden>
+                         clock pessimism              0.000    20.000    <hidden>
+                         clock uncertainty           -0.035    19.965    <hidden>
+                         output delay                -0.000    19.965    <hidden>
+  -------------------------------------------------------------------
+                         required time                         19.965    <hidden>
+                         arrival time                          -5.569    <hidden>
+  -------------------------------------------------------------------
+                         slack                                 14.396    <hidden>
+
+
+
+
